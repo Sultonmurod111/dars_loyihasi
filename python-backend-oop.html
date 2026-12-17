@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Back-endda OOP</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --accent: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --code-bg: #0b1220;
+    --code-text: #e2e8f0;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: #f1f5f9; color: var(--text); line-height: 1.7;
+  }
+
+  header.hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #3b82f6 100%);
+    color: #fff; padding: 64px 20px 56px; text-align: center;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -1px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { max-width: 680px; margin: 14px auto 0; color: #cbd5e1; font-size: 1.05rem; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(15,23,42,.96); box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+  nav ul { list-style: none; display: flex; gap: 4px; overflow-x: auto; padding: 8px 16px; max-width: 1000px; margin: 0 auto; }
+  nav a { display: block; white-space: nowrap; color: #cbd5e1; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: .9rem; transition: .2s; }
+  nav a:hover { background: var(--primary); color: #fff; }
+
+  main { max-width: 960px; margin: 0 auto; padding: 36px 20px 60px; }
+  section {
+    background: var(--card); border-radius: 16px; padding: 30px 30px;
+    margin-bottom: 26px; border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(15,23,42,.06);
+  }
+  section h2 { font-size: 1.55rem; margin-bottom: 14px; padding-left: 14px; border-left: 5px solid var(--primary); color: var(--bg); }
+  section h3 { margin: 22px 0 8px; color: var(--primary-dark); font-size: 1.1rem; }
+  p { margin-bottom: 10px; }
+  ul.list { margin: 8px 0 12px 24px; }
+  ul.list li { margin-bottom: 5px; }
+
+  pre {
+    background: var(--code-bg); color: var(--code-text);
+    padding: 16px 18px; border-radius: 12px; overflow-x: auto; margin: 12px 0 16px;
+    font-family: "Fira Code", Consolas, "Courier New", monospace;
+    font-size: .87rem; line-height: 1.6; position: relative;
+  }
+  pre::before { content: "Python"; position: absolute; top: 8px; right: 14px; font-size: .68rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+  code.inline { background: #e2e8f0; color: #be123c; padding: 2px 7px; border-radius: 6px; font-family: Consolas, monospace; font-size: .9em; }
+  .k { color: #c084fc; } .f { color: #60a5fa; } .s { color: #86efac; } .c { color: #64748b; font-style: italic; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 16px 0; }
+  .pillar {
+    background: linear-gradient(160deg, #eff6ff, #fff); border: 1px solid #bfdbfe;
+    border-radius: 14px; padding: 18px; transition: transform .2s, box-shadow .2s;
+  }
+  .pillar:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(59,130,246,.18); }
+  .pillar .icon { font-size: 1.8rem; }
+  .pillar h4 { margin: 6px 0 4px; color: var(--primary-dark); }
+  .pillar p { font-size: .92rem; color: var(--muted); margin: 0; }
+
+  .note { padding: 12px 16px; border-radius: 10px; margin: 14px 0; border-left: 5px solid; }
+  .note.tip  { background: #ecfdf5; border-color: var(--green); }
+  .note.warn { background: #fffbeb; border-color: var(--accent); }
+  .note strong { display: block; margin-bottom: 2px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .94rem; }
+  th, td { padding: 10px 14px; border: 1px solid var(--border); text-align: left; }
+  th { background: var(--bg); color: #fff; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  footer { text-align: center; padding: 26px 20px; background: var(--bg); color: #94a3b8; font-size: .9rem; }
+  @media (max-width: 600px) { section { padding: 20px 16px; } .hero { padding: 48px 16px 40px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Python Back-endda <span>OOP</span></h1>
+  <p>Obyektga yo'naltirilgan dasturlash — back-end loyihalarni tartibli, kengaytiriladigan va test qilish oson qilishning asosiy usuli.</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#intro">OOP nima?</a></li>
+    <li><a href="#class">Class va Object</a></li>
+    <li><a href="#encap">Encapsulation</a></li>
+    <li><a href="#inherit">Inheritance</a></li>
+    <li><a href="#poly">Polymorphism</a></li>
+    <li><a href="#abstract">Abstraction</a></li>
+    <li><a href="#dunder">Magic metodlar</a></li>
+    <li><a href="#solid">SOLID</a></li>
+    <li><a href="#backend">Back-endda OOP</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <section id="intro">
+    <h2>OOP nima?</h2>
+    <p>OOP (Object-Oriented Programming) — dasturni <strong>obyektlar</strong> to'plami sifatida qurish yondashuvi. Har bir obyekt <strong>holat</strong> (atributlar) va <strong>xatti-harakat</strong> (metodlar)ni o'zida birlashtiradi.</p>
+    <p>Back-endda foydalanuvchi, buyurtma, to'lov, mahsulot kabi tushunchalar tabiiy ravishda obyektlarga aylanadi. OOP quyidagilarni beradi:</p>
+    <ul class="list">
+      <li>kodni <strong>qayta ishlatish</strong> va takrorlanishni kamaytirish;</li>
+      <li>mantiqni <strong>qatlamlarga</strong> ajratish va tartibli saqlash;</li>
+      <li>o'zgartirish va <strong>testlashni</strong> osonlashtirish.</li>
+    </ul>
+    <div class="grid">
+      <div class="pillar"><div class="icon">🔒</div><h4>Encapsulation</h4><p>Ma'lumotni yashirish va nazorat qilish.</p></div>
+      <div class="pillar"><div class="icon">🧬</div><h4>Inheritance</h4><p>Classdan class hosil qilish.</p></div>
+      <div class="pillar"><div class="icon">🎭</div><h4>Polymorphism</h4><p>Bir interfeys, turli amalga oshirish.</p></div>
+      <div class="pillar"><div class="icon">🧩</div><h4>Abstraction</h4><p>Murakkablikni yashirish.</p></div>
+    </div>
+  </section>
+
+  <section id="class">
+    <h2>Class va Object</h2>
+    <p><strong>Class</strong> — namuna (qolip), <strong>object</strong> (instance) — shu qolipdan yaratilgan aniq nusxa.</p>
+<pre><span class="k">class</span> <span class="f">User</span>:
+    role = <span class="s">"user"</span>                     <span class="c"># class atributi (hamma uchun umumiy)</span>
+
+    <span class="k">def</span> <span class="f">__init__</span>(self, username: str, email: str):
+        self.username = username           <span class="c"># instance atributlari</span>
+        self.email = email
+
+    <span class="k">def</span> <span class="f">__str__</span>(self) -&gt; str:
+        <span class="k">return</span> f<span class="s">"{self.username} &lt;{self.email}&gt;"</span>
+
+user = User(<span class="s">"ali"</span>, <span class="s">"ali@example.com"</span>)
+print(user)                                <span class="c"># ali &lt;ali@example.com&gt;</span></pre>
+
+    <h3>Metod turlari</h3>
+    <table>
+      <tr><th>Tur</th><th>Birinchi parametr</th><th>Vazifasi</th></tr>
+      <tr><td>Oddiy metod</td><td><code class="inline">self</code></td><td>Obyekt holati bilan ishlaydi</td></tr>
+      <tr><td><code class="inline">@classmethod</code></td><td><code class="inline">cls</code></td><td>Class bilan ishlaydi, alternativ konstruktor</td></tr>
+      <tr><td><code class="inline">@staticmethod</code></td><td>yo'q</td><td>Class bilan bog'liq yordamchi funksiya</td></tr>
+    </table>
+<pre><span class="k">class</span> <span class="f">Order</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, amount: float):
+        self.amount = amount
+
+    @classmethod
+    <span class="k">def</span> <span class="f">from_dict</span>(cls, data: dict):
+        <span class="k">return</span> cls(data[<span class="s">"amount"</span>])
+
+    @staticmethod
+    <span class="k">def</span> <span class="f">is_valid</span>(amount: float) -&gt; bool:
+        <span class="k">return</span> amount &gt; <span class="s">0</span></pre>
+  </section>
+
+  <section id="encap">
+    <h2>1. Encapsulation</h2>
+    <p>Obyektning ichki holatini tashqaridan to'g'ridan-to'g'ri o'zgartirishdan himoya qilish. Python'da kirish darajalari kelishuv asosida ishlaydi:</p>
+    <table>
+      <tr><th>Yozilishi</th><th>Ma'nosi</th></tr>
+      <tr><td><code class="inline">name</code></td><td>Public — hamma foydalanadi</td></tr>
+      <tr><td><code class="inline">_name</code></td><td>Protected — ichki foydalanish uchun (kelishuv)</td></tr>
+      <tr><td><code class="inline">__name</code></td><td>Private — name mangling bilan yashiriladi</td></tr>
+    </table>
+<pre><span class="k">class</span> <span class="f">BankAccount</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, balance: float = <span class="s">0</span>):
+        self.__balance = balance
+
+    @property
+    <span class="k">def</span> <span class="f">balance</span>(self) -&gt; float:        <span class="c"># getter</span>
+        <span class="k">return</span> self.__balance
+
+    <span class="k">def</span> <span class="f">withdraw</span>(self, amount: float):
+        <span class="k">if</span> amount &gt; self.__balance:
+            <span class="k">raise</span> ValueError(<span class="s">"Mablag' yetarli emas"</span>)
+        self.__balance -= amount</pre>
+    <div class="note tip">
+      <strong>💡 Foydasi</strong>
+      <code class="inline">@property</code> va <code class="inline">@x.setter</code> yordamida atributga oddiy ko'rinishda murojaat qilinadi, lekin ichida tekshiruv (validatsiya) ishlaydi.
+    </div>
+  </section>
+
+  <section id="inherit">
+    <h2>2. Inheritance</h2>
+    <p>Child class parent classning atribut va metodlarini oladi, ularni kengaytiradi yoki qayta yozadi (override). Parent'ga murojaat <code class="inline">super()</code> orqali bo'ladi.</p>
+<pre><span class="k">class</span> <span class="f">BaseModel</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, id: int):
+        self.id = id
+
+<span class="k">class</span> <span class="f">Product</span>(BaseModel):
+    <span class="k">def</span> <span class="f">__init__</span>(self, id: int, name: str):
+        super().__init__(id)
+        self.name = name</pre>
+
+    <h3>Ko'p merosxo'rlik va MRO</h3>
+    <p>Python bir nechta parentdan meros olishga ruxsat beradi. Metod qaysi tartibda qidirilishini <strong>MRO</strong> (Method Resolution Order) belgilaydi.</p>
+<pre><span class="k">class</span> <span class="f">A</span>: <span class="k">pass</span>
+<span class="k">class</span> <span class="f">B</span>(A): <span class="k">pass</span>
+<span class="k">class</span> <span class="f">C</span>(A): <span class="k">pass</span>
+<span class="k">class</span> <span class="f">D</span>(B, C): <span class="k">pass</span>
+
+print(D.__mro__)   <span class="c"># D → B → C → A → object</span></pre>
+
+    <h3>Mixin va Kompozitsiya</h3>
+    <ul class="list">
+      <li><strong>Mixin</strong> — alohida imkoniyat beruvchi kichik class (masalan, <code class="inline">TimestampMixin</code>).</li>
+      <li><strong>Kompozitsiya</strong> ("has-a") — obyekt boshqa obyektni ichida saqlaydi. Meros ("is-a") o'rniga ko'pincha shu afzal.</li>
+    </ul>
+<pre><span class="k">class</span> <span class="f">UserService</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, sender):   <span class="c"># UserService sender'ga "ega"</span>
+        self.sender = sender</pre>
+    <div class="note warn">
+      <strong>⚠️ Eslatma</strong>
+      Chuqur meros zanjirlari kodni murakkablashtiradi. Qoida: "is-a" munosabati aniq bo'lsagina meros oling.
+    </div>
+  </section>
+
+  <section id="poly">
+    <h2>3. Polymorphism</h2>
+    <p>Turli classlar bir xil nomdagi metodni o'z usulida amalga oshiradi. Chaqiruvchi kod aniq turni bilishi shart emas.</p>
+<pre><span class="k">class</span> <span class="f">CardPayment</span>:
+    <span class="k">def</span> <span class="f">pay</span>(self, amount): print(f<span class="s">"Karta: {amount}"</span>)
+
+<span class="k">class</span> <span class="f">PayPalPayment</span>:
+    <span class="k">def</span> <span class="f">pay</span>(self, amount): print(f<span class="s">"PayPal: {amount}"</span>)
+
+<span class="k">def</span> <span class="f">checkout</span>(method, amount):
+    method.pay(amount)       <span class="c"># qaysi turligi muhim emas</span></pre>
+    <div class="note tip">
+      <strong>🦆 Duck typing</strong>
+      Python'da umumiy parent shart emas: obyektda kerakli metod bo'lsa, u ishlaydi. Turni <code class="inline">isinstance()</code> bilan tekshirish mumkin.
+    </div>
+    <p>Polimorfizmning yana bir ko'rinishi — <strong>method overriding</strong> (child parent metodini qayta yozadi) va <strong>operator overloading</strong> (<code class="inline">__add__</code>, <code class="inline">__eq__</code> kabi metodlar).</p>
+  </section>
+
+  <section id="abstract">
+    <h2>4. Abstraction</h2>
+    <p>Faqat muhim interfeysni ko'rsatib, amalga oshirish tafsilotlarini yashirish. Python'da <code class="inline">abc</code> moduli ishlatiladi: abstrakt classdan obyekt yaratib bo'lmaydi, child classlar abstrakt metodlarni majburan yozishi kerak.</p>
+<pre><span class="k">from</span> abc <span class="k">import</span> ABC, abstractmethod
+
+<span class="k">class</span> <span class="f">Storage</span>(ABC):
+    @abstractmethod
+    <span class="k">def</span> <span class="f">save</span>(self, name: str, data: bytes) -&gt; str: ...
+
+<span class="k">class</span> <span class="f">LocalStorage</span>(Storage):
+    <span class="k">def</span> <span class="f">save</span>(self, name, data):
+        <span class="k">with</span> open(name, <span class="s">"wb"</span>) <span class="k">as</span> f:
+            f.write(data)
+        <span class="k">return</span> name</pre>
+    <p>Keyin <code class="inline">S3Storage</code> qo'shilsa ham, <code class="inline">Storage</code> bilan ishlovchi kod o'zgarmaydi.</p>
+  </section>
+
+  <section id="dunder">
+    <h2>Magic (dunder) metodlar</h2>
+    <p>Ikki pastki chiziq bilan o'ralgan maxsus metodlar obyektni Python'ning o'rnatilgan imkoniyatlari bilan ishlashga o'rgatadi.</p>
+    <table>
+      <tr><th>Metod</th><th>Vazifasi</th></tr>
+      <tr><td><code class="inline">__init__</code></td><td>Obyektni boshlang'ich holatga keltirish</td></tr>
+      <tr><td><code class="inline">__str__</code> / <code class="inline">__repr__</code></td><td>Matn ko'rinishi (foydalanuvchi / dasturchi uchun)</td></tr>
+      <tr><td><code class="inline">__eq__</code>, <code class="inline">__lt__</code></td><td>Solishtirish (<code class="inline">==</code>, <code class="inline">&lt;</code>)</td></tr>
+      <tr><td><code class="inline">__len__</code>, <code class="inline">__getitem__</code></td><td><code class="inline">len(obj)</code>, <code class="inline">obj[i]</code></td></tr>
+      <tr><td><code class="inline">__enter__</code> / <code class="inline">__exit__</code></td><td><code class="inline">with</code> bloki (context manager)</td></tr>
+      <tr><td><code class="inline">__call__</code></td><td>Obyektni funksiyadek chaqirish</td></tr>
+    </table>
+    <h3>dataclass</h3>
+    <p>Asosan ma'lumot saqlaydigan classlar uchun <code class="inline">__init__</code>, <code class="inline">__repr__</code>, <code class="inline">__eq__</code> avtomatik yaratiladi.</p>
+<pre><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+
+@dataclass
+<span class="k">class</span> <span class="f">Item</span>:
+    name: str
+    price: float</pre>
+  </section>
+
+  <section id="solid">
+    <h2>SOLID tamoyillari</h2>
+    <div class="grid">
+      <div class="pillar"><div class="icon">S</div><h4>Single Responsibility</h4><p>Class bitta vazifani bajarsin.</p></div>
+      <div class="pillar"><div class="icon">O</div><h4>Open / Closed</h4><p>Kengaytirishga ochiq, o'zgartirishga yopiq.</p></div>
+      <div class="pillar"><div class="icon">L</div><h4>Liskov Substitution</h4><p>Child parent o'rnida xatosiz ishlasin.</p></div>
+      <div class="pillar"><div class="icon">I</div><h4>Interface Segregation</h4><p>Kichik va aniq interfeyslar.</p></div>
+      <div class="pillar"><div class="icon">D</div><h4>Dependency Inversion</h4><p>Konkret classga emas, abstraksiyaga tayaning.</p></div>
+    </div>
+  </section>
+
+  <section id="backend">
+    <h2>Back-endda OOP qayerda ishlatiladi?</h2>
+    <p>Real loyihalar odatda qatlamlarga bo'linadi va har bir qatlam alohida classlardan iborat bo'ladi:</p>
+    <table>
+      <tr><th>Qatlam</th><th>Vazifasi</th></tr>
+      <tr><td>Model</td><td>Ma'lumot tuzilmasi (User, Order)</td></tr>
+      <tr><td>Repository</td><td>Ma'lumotlar bazasi bilan ishlash</td></tr>
+      <tr><td>Service</td><td>Biznes mantiq</td></tr>
+      <tr><td>Controller / View</td><td>HTTP so'rovlarni qabul qilish</td></tr>
+    </table>
+<pre><span class="k">class</span> <span class="f">UserService</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, repo):          <span class="c"># Dependency Injection</span>
+        self.repo = repo
+
+    <span class="k">def</span> <span class="f">register</span>(self, username: str):
+        <span class="k">if</span> self.repo.exists(username):
+            <span class="k">raise</span> ValueError(<span class="s">"Foydalanuvchi mavjud"</span>)
+        self.repo.add(username)</pre>
+    <p>Mashhur freymvorklar ham OOP'ga tayanadi: <strong>Django</strong> (<code class="inline">models.Model</code>, class-based views), <strong>FastAPI</strong> (Pydantic <code class="inline">BaseModel</code>, <code class="inline">Depends</code>), <strong>SQLAlchemy</strong> (ORM modellar).</p>
+    <div class="note tip">
+      <strong>✅ Asosiy qoida</strong>
+      Hamma narsani classga aylantirish shart emas: oddiy holatlarda funksiya yetarli. OOP murakkablikni boshqarish kerak bo'lganda qo'llanadi.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© Python Back-endda OOP — qisqa qo'llanma 🐍</p>
+</footer>
+
+</body>
+</html>
